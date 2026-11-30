@@ -1,0 +1,7 @@
+# Changelog gốc (entrypoint) mà spring.liquibase.change-log trỏ tới.
+# Mỗi lần thêm migration mới, tạo 1 file 00X-*.yaml riêng rồi include vào đây
+# theo đúng thứ tự chạy — KHÔNG sửa lại nội dung changeSet cũ đã chạy rồi,
+# vì Liquibase lưu checksum, sửa sẽ làm app không start được.
+databaseChangeLog:
+  - include:
+      file: db/changelog/001-create-product-table.yaml

@@ -1,0 +1,5 @@
+server:
+  port: 18082
+
+demo:
+  welcome-message: "Order Service config served centrally from Config Server :8888"

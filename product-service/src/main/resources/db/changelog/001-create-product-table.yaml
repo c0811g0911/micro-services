@@ -1,0 +1,33 @@
+# Migration tạo bảng "product", tương ứng với entity Product
+# (com.demo.product.model.Product). id+author phải là duy nhất trong toàn bộ
+# changelog — Liquibase dùng cặp này để biết changeSet nào đã chạy rồi.
+databaseChangeLog:
+  - changeSet:
+      id: 001-create-product-table
+      author: demo
+      changes:
+        - createTable:
+            tableName: product
+            columns:
+              - column:
+                  name: id
+                  type: BIGINT
+                  autoIncrement: true
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: name
+                  type: VARCHAR(150)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: price
+                  type: NUMERIC(12,2)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: stock
+                  type: INT
+                  constraints:
+                    nullable: false

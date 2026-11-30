@@ -1,0 +1,5 @@
+server:
+  port: 18081
+
+demo:
+  welcome-message: "Product Service config served centrally from Config Server :8888"

@@ -1,0 +1,32 @@
+spring:
+  application:
+    name: order-service
+  config:
+    import: optional:configserver:http://localhost:8888
+  # Kết nối tới PostgreSQL riêng của order-service (DB-per-service: mỗi
+  # service có 1 database độc lập, không share schema với service khác).
+  # Giá trị ${DB_URL:...} nghĩa là: đọc biến môi trường DB_URL nếu có,
+  # không có thì dùng giá trị sau dấu ":" làm default (chạy local qua docker-compose).
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/order_db}
+    username: ${DB_USERNAME:postgres}
+    password: ${DB_PASSWORD:postgres}
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    # Không mở EntityManager xuyên suốt request (tránh lỗi/leak khi lazy-load
+    # ngoài tầng service), bắt buộc phải fetch data trước khi trả response.
+    open-in-view: false
+    hibernate:
+      # "validate": Hibernate CHỈ kiểm tra entity có khớp schema hiện có, KHÔNG
+      # tự tạo/sửa bảng. Việc tạo/sửa schema là trách nhiệm của Liquibase ở dưới,
+      # tránh để 2 cơ chế (Hibernate auto-ddl + Liquibase) cùng đụng vào schema.
+      ddl-auto: validate
+  liquibase:
+    # File changelog gốc, migration script nằm trong
+    # src/main/resources/db/changelog/, tự chạy mỗi khi app start lên.
+    change-log: classpath:db/changelog/db.changelog-master.yaml
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: ${keycloak.issuer-uri}
