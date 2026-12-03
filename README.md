@@ -177,3 +177,6 @@ mỗi hop đều tự validate JWT độc lập.
 # Ctrl+C từng terminal Spring Boot
 cd docker && docker compose down
 ```
+
+
+http://localhost:8080/realms/microservices-demo/.well-known/openid-configuration

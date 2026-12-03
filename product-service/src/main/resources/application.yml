@@ -8,9 +8,9 @@ spring:
   # Giá trị ${DB_URL:...} nghĩa là: đọc biến môi trường DB_URL nếu có,
   # không có thì dùng giá trị sau dấu ":" làm default (chạy local qua docker-compose).
   datasource:
-    url: ${DB_URL:jdbc:postgresql://localhost:5432/product_db}
-    username: ${DB_USERNAME:postgres}
-    password: ${DB_PASSWORD:postgres}
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/todo}
+    username: ${DB_USERNAME:todo}
+    password: ${DB_PASSWORD:todo}
     driver-class-name: org.postgresql.Driver
   jpa:
     # Không mở EntityManager xuyên suốt request (tránh lỗi/leak khi lazy-load
